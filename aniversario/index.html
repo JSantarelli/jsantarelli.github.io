@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyectos | SantarelliVisual</title>
+  <meta name="description" content="Portfolio de proyectos de diseño de SantarelliVisual.">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/sidepanel.css">
+</head>
+<body>
+  <svg hidden xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
+    <symbol id="i-twitter" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-dribbble" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+  </svg>
+  <header class="bar topbar">
+    <a class="logo" href="#">SantarelliVisual</a>
+    <div>
+      <button class="icon" id="menuToggle" aria-label="Menú" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg class="svg" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <h1 class="sr-only">Proyectos</h1>
+    <div class="bar filters">
+      <div class="search">
+        <input class="control" id="search" type="search" placeholder="Buscar proyecto…" aria-label="Buscar proyecto">
+        <small id="count" aria-live="polite"></small>
+      </div>
+      <button class="control more-toggle" id="moreToggle" type="button" aria-expanded="false" aria-controls="moreFilters">Más filtros <svg class="svg" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      <div class="more-filters" id="moreFilters">
+      <select class="control" id="category" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+      <select class="control" id="region" aria-label="Ubicación"><option value="">Todas las ubicaciones</option></select>
+      <select class="control" id="type" aria-label="Tipo"><option value="">Todos los tipos</option></select>
+      </div>
+      <div class="sort">
+        <button data-sort="year">Fecha</button>
+        <button data-sort="client">Alfabético</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Vista">
+        <button data-view="grid" aria-label="Vista en grilla" title="Vista en grilla" aria-pressed="true"><svg class="svg" aria-hidden="true"><use href="#i-grid"/></svg></button>
+        <button data-view="list" aria-label="Vista en lista" title="Vista en lista" aria-pressed="false"><svg class="svg" aria-hidden="true"><use href="#i-list"/></svg></button>
+      </div>
+    </div>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty" hidden>No hay proyectos con esos filtros. Probá con otra búsqueda o categoría.</p>
+    <button class="pill" id="more">Cargar más</button>
+  </main>
+  <footer class="bar">
+    <small>© <span id="year"></span> SantarelliVisual</small>
+    <a href="#">Volver arriba ↑</a>
+  </footer>
+  <dialog class="sidepanel" id="menu" aria-label="Menú">
+    <div class="sidepanel-inner">
+      <div class="sidepanel-controls">
+        <button class="icon" id="menuSearch" aria-label="Buscar"><svg class="svg" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button class="icon" id="menuClose" aria-label="Cerrar menú" autofocus><svg class="svg" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="sidepanel-intro">
+        <div class="sidepanel-avatar" aria-hidden="true"></div>
+        <p><a href="#">SantarelliVisual</a>, un portfolio de proyectos de diseño. Explorá cada trabajo por categoría, ubicación y tipo.</p>
+      </div>
+      <div class="sidepanel-bottom">
+        <ul class="sidepanel-social">
+          <li><a href="#" aria-label="Twitter"><svg class="svg" aria-hidden="true"><use href="#i-twitter"/></svg></a></li>
+          <li><a href="#" aria-label="GitHub"><svg class="svg" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+          <li><a href="#" aria-label="Dribbble"><svg class="svg" aria-hidden="true"><use href="#i-dribbble"/></svg></a></li>
+          <li><a href="#" aria-label="Correo"><svg class="svg" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+        </ul>
+        <small>© SantarelliVisual</small>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="detail" aria-labelledby="detailTitle">
+    <header class="detail-head">
+      <div><h2 id="detailTitle"></h2><p class="subtitle"></p></div>
+      <form method="dialog"><button class="icon" aria-label="Cerrar"><svg class="svg" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    </header>
+    <div class="carousel" role="group" aria-roledescription="carrusel" aria-label="Imágenes del proyecto">
+      <div class="media" aria-live="polite"></div>
+      <button class="arrow prev" data-step="-1" aria-label="Imagen anterior"><svg class="svg" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button class="arrow next" data-step="1" aria-label="Imagen siguiente"><svg class="svg" aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+    <div class="detail-body">
+      <p class="description"></p>
+      <dl></dl>
+    </div>
+  </dialog>
+  <template id="card">
+    <li class="card">
+      <div class="media"></div>
+      <div class="info">
+        <div class="text"><h4></h4><small></small></div>
+        <div class="tags"><span class="tag"></span></div>
+        <button class="open"><svg class="svg" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </li>
+  </template>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
